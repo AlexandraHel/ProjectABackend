@@ -27,6 +27,7 @@ public class MusicGroupsServiceWapi : IMusicGroupsService
         _httpClient = httpClientFactory.CreateClient(name: "MusicWebApi");
     }
 
+
     public async Task<ResponsePageDto<IMusicGroup>> ReadMusicGroupsAsync(bool seeded, bool flat, string filter, int pageNumber, int pageSize) 
     {
         string uri = $"musicgroups/read?seeded={seeded}&flat={flat}&filter={filter}&pagenr={pageNumber}&pagesize={pageSize}";
@@ -42,29 +43,59 @@ public class MusicGroupsServiceWapi : IMusicGroupsService
         var resp = JsonConvert.DeserializeObject<ResponsePageDto<IMusicGroup>>(s, _jsonSettings);
         return resp;
     }
+
     public async Task<ResponseItemDto<IMusicGroup>> ReadMusicGroupAsync(Guid id, bool flat)
     {
         string uri = $"musicgroups/readitem?id={id}&flat={flat}";
+        HttpResponseMessage response = await _httpClient.GetAsync(uri);
 
-        throw new NotImplementedException();
+        await response.EnsureSuccessStatusMessage();
+
+        //Get the resonse data
+        string s = await response.Content.ReadAsStringAsync();
+        var resp = JsonConvert.DeserializeObject<ResponseItemDto<IMusicGroup>>(s, _jsonSettings);
+        return resp;
     }
+
     public async Task<ResponseItemDto<IMusicGroup>> DeleteMusicGroupAsync(Guid id)
     {
         string uri = $"musicgroups/deleteitem/{id}";
+        HttpResponseMessage response = await _httpClient.DeleteAsync(uri);
 
-        throw new NotImplementedException();
+        await response.EnsureSuccessStatusMessage();
+
+        string s = await response.Content.ReadAsStringAsync();
+        var resp = JsonConvert.DeserializeObject<ResponseItemDto<IMusicGroup>>(s, _jsonSettings);
+        return resp;
     }
     public async Task<ResponseItemDto<IMusicGroup>> UpdateMusicGroupAsync(MusicGroupCUdto item)
     {
         string uri = $"musicgroups/updateitem/{item.MusicGroupId}";
 
-        throw new NotImplementedException();
+        string body = JsonConvert.SerializeObject(item);
+        var requestContent = new StringContent(body, System.Text.Encoding.UTF8, "application/json");
+        
+        HttpResponseMessage response = await _httpClient.PutAsync(uri, requestContent);
+
+        await response.EnsureSuccessStatusMessage();
+        
+        string s = await response.Content.ReadAsStringAsync();
+        var resp = JsonConvert.DeserializeObject<ResponseItemDto<IMusicGroup>>(s, _jsonSettings);
+        return resp;
     }
     public async Task<ResponseItemDto<IMusicGroup>> CreateMusicGroupAsync(MusicGroupCUdto item)
     {
         string uri = $"musicgroups/createitem";
 
-        throw new NotImplementedException();
+        string body = JsonConvert.SerializeObject(item);
+        var requestContent = new StringContent(body, System.Text.Encoding.UTF8, "application/json");
+
+        HttpResponseMessage response = await _httpClient.PutAsync(uri, requestContent);
+        await response.EnsureSuccessStatusMessage();
+
+        string s = await response.Content.ReadAsStringAsync();
+        var resp = JsonConvert.DeserializeObject<ResponseItemDto<IMusicGroup>>(s, _jsonSettings);
+        return resp;
     }
 }
 
