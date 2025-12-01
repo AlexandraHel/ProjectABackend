@@ -4,6 +4,7 @@ using Models;
 using Models.Interfaces;
 using Models.DTO;
 using Newtonsoft.Json;
+using Microsoft.AspNetCore.Http;
 
 namespace Services;
 
@@ -47,25 +48,50 @@ public class AlbumsServiceWapi : IAlbumsService
     {
         string uri = $"albums/readitem?id={id}&flat={flat}";
 
-        throw new NotImplementedException();
+        HttpResponseMessage response = await _httpClient.GetAsync(uri);
+        await response.EnsureSuccessStatusMessage();
+
+        string s = await response.Content.ReadAsStringAsync();
+        var resp = JsonConvert.DeserializeObject<ResponseItemDto<IAlbum>>(s, _jsonSettings);
+        return resp;
     }
     public async Task<ResponseItemDto<IAlbum>> DeleteAlbumAsync(Guid id)
     {
         string uri = $"albums/deleteitem/{id}";
 
-        throw new NotImplementedException();
+        HttpResponseMessage response = await _httpClient.DeleteAsync(uri);
+        await response.EnsureSuccessStatusMessage();
+        string s = await response.Content.ReadAsStringAsync();
+        var resp = JsonConvert.DeserializeObject<ResponseItemDto<IAlbum>>(s, _jsonSettings);
+        return resp;
     }
     public async Task<ResponseItemDto<IAlbum>> UpdateAlbumAsync(AlbumCUdto item)
     {
         string uri = $"albums/updateitem/{item.AlbumId}";
+        string jsonContent = JsonConvert.SerializeObject(item);
+        var httpContent = new StringContent(jsonContent, System.Text.Encoding.UTF8, "application/json");
 
-        throw new NotImplementedException();
+        HttpResponseMessage response = await _httpClient.PutAsync(uri, httpContent);
+        await response.EnsureSuccessStatusMessage();
+
+        string s = await response.Content.ReadAsStringAsync();
+        var resp = JsonConvert.DeserializeObject<ResponseItemDto<IAlbum>>(s, _jsonSettings);
+
+        return resp;
     }
     public async Task<ResponseItemDto<IAlbum>> CreateAlbumAsync(AlbumCUdto item)
     {
         string uri = $"albums/createitem";
+        string jsonContent = JsonConvert.SerializeObject(item);
+        var httpContent = new StringContent(jsonContent, System.Text.Encoding.UTF8, "application/json");
 
-        throw new NotImplementedException();
+        HttpResponseMessage response = await _httpClient.PostAsync(uri, httpContent);
+        await response.EnsureSuccessStatusMessage();
+        
+        string s = await response.Content.ReadAsStringAsync();
+        var resp = JsonConvert.DeserializeObject<ResponseItemDto<IAlbum>>(s, _jsonSettings);
+
+        return resp;
     }
 }
 

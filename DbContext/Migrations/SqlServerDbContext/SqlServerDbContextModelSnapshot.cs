@@ -43,7 +43,7 @@ namespace DbContext.Migrations.SqlServerDbContext
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<long>("CopiesSold")
+                    b.Property<long?>("CopiesSold")
                         .HasColumnType("bigint");
 
                     b.Property<Guid>("MusicGroupDbMMusicGroupId")

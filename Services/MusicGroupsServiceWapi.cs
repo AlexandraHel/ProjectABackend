@@ -32,13 +32,10 @@ public class MusicGroupsServiceWapi : IMusicGroupsService
     {
         string uri = $"musicgroups/read?seeded={seeded}&flat={flat}&filter={filter}&pagenr={pageNumber}&pagesize={pageSize}";
 
-        //Send the HTTP Message and await the repsonse
         HttpResponseMessage response = await _httpClient.GetAsync(uri);
 
-        //Throw an exception if the response is not successful
         await response.EnsureSuccessStatusMessage();
 
-        //Get the resonse data
         string s = await response.Content.ReadAsStringAsync();
         var resp = JsonConvert.DeserializeObject<ResponsePageDto<IMusicGroup>>(s, _jsonSettings);
         return resp;
@@ -51,7 +48,6 @@ public class MusicGroupsServiceWapi : IMusicGroupsService
 
         await response.EnsureSuccessStatusMessage();
 
-        //Get the resonse data
         string s = await response.Content.ReadAsStringAsync();
         var resp = JsonConvert.DeserializeObject<ResponseItemDto<IMusicGroup>>(s, _jsonSettings);
         return resp;
@@ -90,7 +86,7 @@ public class MusicGroupsServiceWapi : IMusicGroupsService
         string body = JsonConvert.SerializeObject(item);
         var requestContent = new StringContent(body, System.Text.Encoding.UTF8, "application/json");
 
-        HttpResponseMessage response = await _httpClient.PutAsync(uri, requestContent);
+        HttpResponseMessage response = await _httpClient.PostAsync(uri, requestContent);
         await response.EnsureSuccessStatusMessage();
 
         string s = await response.Content.ReadAsStringAsync();

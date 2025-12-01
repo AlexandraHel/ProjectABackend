@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DbContext.Migrations.SqlServerDbContext
 {
     [DbContext(typeof(MainDbContext.SqlServerDbContext))]
-    [Migration("20251125132629_miInitial")]
+    [Migration("20251201122716_miInitial")]
     partial class miInitial
     {
         /// <inheritdoc />
@@ -46,7 +46,7 @@ namespace DbContext.Migrations.SqlServerDbContext
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<long>("CopiesSold")
+                    b.Property<long?>("CopiesSold")
                         .HasColumnType("bigint");
 
                     b.Property<Guid>("MusicGroupDbMMusicGroupId")

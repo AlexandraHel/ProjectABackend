@@ -56,7 +56,7 @@ namespace DbContext.Migrations.SqlServerDbContext
                     Name = table.Column<string>(type: "varchar(200)", nullable: false),
                     MusicGroupDbMMusicGroupId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ReleaseYear = table.Column<int>(type: "int", nullable: false),
-                    CopiesSold = table.Column<long>(type: "bigint", nullable: false),
+                    CopiesSold = table.Column<long>(type: "bigint", nullable: true),
                     Seeded = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>

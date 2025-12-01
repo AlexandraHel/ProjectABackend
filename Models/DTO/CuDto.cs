@@ -54,7 +54,7 @@ public class AlbumCUdto
 
     public string Name { get; set; }
     public int ReleaseYear { get; set; }
-    public long CopiesSold { get; set; }
+    public long? CopiesSold { get; set; } = 0;
 
     //Navigation properties that EFC will use to build relations
     public Guid MusicGroupId { get; set; }
@@ -80,7 +80,7 @@ public class AlbumCUdto
             throw new ArgumentException("Name can only contain letters (a-z), numbers (0-9), and spaces.");
         }
         if (ReleaseYear <= 0) throw new ArgumentException("ReleaseYear has to be larger than zero");
-        if (CopiesSold <= 0) throw new ArgumentException("CopiesSold has to be larger than zero");
+        if (CopiesSold < 0) throw new ArgumentException("CopiesSold cannot be negative");
     }
 }
 

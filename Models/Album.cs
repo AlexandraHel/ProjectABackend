@@ -9,7 +9,7 @@ public class Album : IAlbum, ISeed<Album>
 
     public virtual string Name { get; set; }
     public virtual int ReleaseYear { get; set; }
-    public virtual long CopiesSold { get; set; }
+    public virtual long? CopiesSold { get; set; }
 
     //Model relationships
     public virtual IMusicGroup MusicGroup { get; set; } = null;
