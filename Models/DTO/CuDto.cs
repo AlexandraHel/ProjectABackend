@@ -67,7 +67,7 @@ public class AlbumCUdto
 
         this.Name = model.Name;
         this.ReleaseYear = model.ReleaseYear;
-        this.CopiesSold = model.CopiesSold;
+        this.CopiesSold = 0;
 
         this.MusicGroupId = model.MusicGroup.MusicGroupId;
     }
